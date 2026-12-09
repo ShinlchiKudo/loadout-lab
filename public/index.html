@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Loadout Lab: PC-Service, Custom-PC-Bau, Wasserkühlung und Remote-Hilfe für Gamer."
+    />
+    <title>Loadout Lab | Spawnpoint</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <img
+          src="img/logo.png"
+          alt="Loadout Lab Logo"
+          width="1022"
+          height="922"
+        />
+        <span class="brand-name">Loadout <span class="accent">Lab</span></span>
+      </a>
+
+      <nav aria-label="Hauptmenü">
+        <ul>
+          <li>
+            <a href="index.html" aria-current="page"
+              >Spawnpoint <span>Start</span></a
+            >
+          </li>
+          <li>
+            <a href="loadout.html">Loadout <span>PC-Bau</span></a>
+          </li>
+          <li>
+            <a href="missionen.html">Missionen <span>Service</span></a>
+          </li>
+          <li>
+            <a href="quartiermeister.html"
+              >Quartiermeister <span>Über mich</span></a
+            >
+          </li>
+          <li>
+            <a href="briefing.html">Briefing <span>FAQ</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hq">
+        <button class="hq-btn" popovertarget="hq-panel">
+          <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="hq-label">
+            <span class="hq-title">HQ</span>
+            <span class="hq-sub only-guest">Anmeldung</span>
+            <span class="hq-sub only-member"
+              >Operator: <span class="operator-name"></span
+            ></span>
+          </span>
+        </button>
+
+        <div id="hq-panel" class="hq-panel" popover>
+          <!--Abgemeldet-->
+          <div class="only-guest">
+            <p class="hq-panel-title">Zugang // HQ</p>
+            <form id="login-form" class="login-form">
+              <div class="field">
+                <label for="login-email">E-Mail</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="login-password">Passwort</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button type="submit">Anmelden</button>
+            </form>
+            <div class="hq-links">
+              <a href="passwort-vergessen.html">Passwort vergessen?</a>
+              <a href="registrieren.html"
+                >Noch kein Konto? <strong>Registrieren</strong></a
+              >
+            </div>
+          </div>
+
+          <!--Angemeldet-->
+          <div class="only-member">
+            <p class="hq-panel-title">
+              HQ // <span class="operator-name"></span>
+            </p>
+            <ul class="hq-menu">
+              <li><a href="hq/index.html">Übersicht</a></li>
+              <li><a href="hq/missionen.html">Missionen</a></li>
+              <li><a href="hq/bestellungen.html">Bestellungen</a></li>
+              <li><a href="hq/sicherheit.html">Sicherheit</a></li>
+              <li><a href="hq/profil.html">Profil</a></li>
+            </ul>
+            <button type="button" id="logout-btn" class="hq-logout">
+              Abmelden
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="column">
+      <main>
+        <section class="missions">
+          <div class="missions-intro">
+            <p class="eyebrow">PC-Service für Gamer</p>
+            <h1>Dein Setup. Deine Mission!</h1>
+            <p class="missions-lead">
+              Mehr FPS, weniger Input-Lag, ein sauberes System. Ich bin der, den
+              du fragst, wenn dein Game ruckelt und du keinen Bock auf
+              Rätselraten hast.
+            </p>
+            <div class="hero-actions">
+              <a href="missionen.html" class="btn">Mission starten</a>
+              <a
+                href="#"
+                class="btn btn-secondary"
+                target="_blank"
+                rel="noopener"
+                >Ab auf Discord</a
+              >
+              <!-- TODO: echten Discord-Link eintragen -->
+            </div>
+            <div class="notice">
+              <p class="notice-title">Kein Plan, was du brauchst?</p>
+              <p>
+                Kein Ding. Schreib mir auf Discord oder starte mit einer
+                Beratung, gemeinsam finden wir die richtige Mission.
+              </p>
+            </div>
+            <div class="process">
+              <h2 class="process-title">So läuft's ab</h2>
+              <ol class="process-steps">
+                <li>
+                  <strong>Anfrage raus</strong>
+                  <span>Mission wählen und abschicken.</span>
+                </li>
+                <li>
+                  <strong>Termin klarmachen</strong>
+                  <span>Wir stimmen gemeinsam ab, wann's losgeht.</span>
+                </li>
+                <li>
+                  <strong>GG</strong>
+                  <span>Dein Rechner läuft wieder oder ist frisch gebaut.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="missions-cards">
+            <h2 class="cards-title">Missionen im Überblick</h2>
+            <div class="mission-grid">
+              <article class="mission-card">
+                <div class="mission-head">
+                  <div class="mission-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3.5 18a9 9 0 1 1 17 0" />
+                      <path d="M12 14l4-4" />
+                    </svg>
+                  </div>
+                  <span class="mission-tag">Hauptmission</span>
+                </div>
+                <h3>
+                  <a href="missionen.html#optimierung">Windows-Optimierung</a>
+                </h3>
+                <p>
+                  Mehr FPS, stabile Frametimes, weniger Input-Lag. Ich hol raus,
+                  was in deinem System steckt.
+                </p>
+                <ul class="chips">
+                  <li>FPS</li>
+                  <li>Input-Lag</li>
+                  <li>Treiber</li>
+                </ul>
+              </article>
+
+              <article class="mission-card">
+                <div class="mission-head">
+                  <div class="mission-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="12" rx="1" />
+                      <path d="M8 20h8M12 16v4M12 7v5M9.5 9.5 12 12l2.5-2.5" />
+                    </svg>
+                  </div>
+                  <span class="mission-tag">Hauptmission</span>
+                </div>
+                <h3>
+                  <a href="missionen.html#installation">Neuinstallation</a>
+                </h3>
+                <p>
+                  Frisch aufgesetzt statt zugemüllt. Windows, Linux oder
+                  Dualboot, inklusive Treiber und Programme.
+                </p>
+                <ul class="chips">
+                  <li>Windows</li>
+                  <li>Linux</li>
+                  <li>Dualboot</li>
+                </ul>
+              </article>
+
+              <article class="mission-card">
+                <div class="mission-head">
+                  <div class="mission-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 5h16v10H9l-5 4z" />
+                      <path d="M8 9h8M8 12h5" />
+                    </svg>
+                  </div>
+                  <span class="mission-tag">Hauptmission</span>
+                </div>
+                <h3><a href="missionen.html#beratung">Beratung</a></h3>
+                <p>
+                  Lohnt sich das Upgrade? Taugt Linux zum Zocken? Wir klären
+                  gemeinsam, was zu dir und deinem Budget passt.
+                </p>
+                <ul class="chips">
+                  <li>Upgrades</li>
+                  <li>Linux-Gaming</li>
+                  <li>WaKü</li>
+                </ul>
+              </article>
+
+              <article class="mission-card">
+                <div class="mission-head">
+                  <div class="mission-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="7" y="7" width="10" height="10" />
+                      <path
+                        d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"
+                      />
+                    </svg>
+                  </div>
+                  <span class="mission-tag">Hauptmission</span>
+                </div>
+                <h3>
+                  <a href="missionen.html#aufruestung"
+                    >Aufrüstung &amp; Umbau</a
+                  >
+                </h3>
+                <p>
+                  Kein neuer PC nötig: Ich rüste deinen gezielt auf, von der
+                  Grafikkarte bis zum Netzteil.
+                </p>
+                <ul class="chips">
+                  <li>Alle Komponenten</li>
+                  <li>Airflow</li>
+                  <li>Gehäuse-Umzug</li>
+                </ul>
+              </article>
+
+              <article class="mission-card is-secondary">
+                <div class="mission-head">
+                  <div class="mission-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="7" y="3" width="10" height="18" rx="1" />
+                      <circle cx="12" cy="14" r="3" />
+                      <path d="M10 7h4" />
+                    </svg>
+                  </div>
+                  <span class="mission-tag">Nebenmission</span>
+                </div>
+                <h3><a href="loadout.html">Custom-PC-Bau</a></h3>
+                <p>
+                  Dein Wunsch-PC, von mir gebaut. Auf Wunsch mit Wasserkühlung
+                  und Overclocking.
+                </p>
+                <ul class="chips">
+                  <li>Komplett-Build</li>
+                  <li>WaKü</li>
+                  <li>OC</li>
+                </ul>
+              </article>
+
+              <article class="mission-card is-secondary">
+                <div class="mission-head">
+                  <div class="mission-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"
+                      />
+                    </svg>
+                  </div>
+                  <span class="mission-tag">Nebenmission</span>
+                </div>
+                <h3>
+                  <a href="missionen.html#reparatur"
+                    >Reparatur &amp; Diagnose</a
+                  >
+                </h3>
+                <p>PC oder Laptop streikt? Ich find den Fehler und fix ihn.</p>
+                <ul class="chips">
+                  <li>PC</li>
+                  <li>Laptop</li>
+                  <li>Fehlersuche</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="community">
+          <h2>Komm in die Community</h2>
+          <p>
+            Fragen, Build-Ideen oder einfach zocken: Auf Discord bist du direkt
+            dabei.
+          </p>
+          <a href="#" class="btn" target="_blank" rel="noopener"
+            >Ab auf Discord</a
+          >
+          <!-- TODO: echten Discord-Link eintragen -->
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <p class="footer-brand">Loadout Lab <span>© 2026</span></p>
+          <p class="footer-contact">
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+          <nav class="footer-legal" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+          </nav>
+        </div>
+        <p class="footer-signoff">GG. Bis zum nächsten Match.</p>
+      </footer>
+    </div>
+  </body>
+</html>
