@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Datenschutzerklärung von Loadout Lab: welche Daten beim Besuch anfallen und was damit passiert."
+    />
+    <meta name="theme-color" content="#05080a" />
+    <title>Loadout Lab | Datenschutz</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
+    <script src="js/main.js?v=5" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="img/logo.avif" type="image/avif" />
+          <source srcset="img/logo.webp" type="image/webp" />
+          <img
+            src="img/logo.png"
+            alt="Loadout Lab Logo"
+            width="235"
+            height="212"
+          />
+        </picture>
+        <span class="brand-name">Loadout <span class="accent">Lab</span></span>
+      </a>
+
+      <nav aria-label="Hauptmenü">
+        <ul>
+          <li>
+            <a href="index.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span class="nav-main">Spawnpoint</span>
+              <span class="nav-sub">Start</span>
+            </a>
+          </li>
+          <li>
+            <a href="loadout.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="1" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M10 7h4" />
+              </svg>
+              <span class="nav-main">Loadout</span>
+              <span class="nav-sub">PC-Bau</span>
+              <span class="nav-tab">Loadout</span>
+            </a>
+          </li>
+          <li>
+            <a href="missionen.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+              </svg>
+              <span class="nav-main">Missionen</span>
+              <span class="nav-sub">Service</span>
+            </a>
+          </li>
+          <li>
+            <a href="quartiermeister.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              <span class="nav-main">Quartiermeister</span>
+              <span class="nav-sub">Über mich</span>
+            </a>
+          </li>
+          <li>
+            <a href="briefing.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              <span class="nav-main">Briefing</span>
+              <span class="nav-sub">FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hq">
+        <button class="hq-btn" popovertarget="hq-panel">
+          <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="hq-label">
+            <span class="hq-title">HQ</span>
+            <span class="hq-sub only-guest">Anmeldung</span>
+            <span class="hq-sub only-member"
+              >Operator: <span class="operator-name"></span
+            ></span>
+          </span>
+        </button>
+
+        <div id="hq-panel" class="hq-panel" popover>
+          <!--Abgemeldet-->
+          <div class="only-guest">
+            <p class="hq-panel-title">Zugang // HQ</p>
+            <form id="login-form" class="login-form">
+              <div class="field">
+                <label for="login-email">E-Mail</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="login-password">Passwort</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button type="submit">Anmelden</button>
+            </form>
+            <div class="hq-links">
+              <a href="passwort-vergessen.html">Passwort vergessen?</a>
+              <a href="registrieren.html"
+                >Noch kein Konto? <strong>Registrieren</strong></a
+              >
+            </div>
+          </div>
+
+          <!--Angemeldet-->
+          <div class="only-member">
+            <p class="hq-panel-title">
+              HQ // <span class="operator-name"></span>
+            </p>
+            <ul class="hq-menu">
+              <li><a href="hq/index.html">Übersicht</a></li>
+              <li><a href="hq/missionen.html">Missionen</a></li>
+              <li><a href="hq/bestellungen.html">Bestellungen</a></li>
+              <li><a href="hq/sicherheit.html">Sicherheit</a></li>
+              <li><a href="hq/profil.html">Profil</a></li>
+            </ul>
+            <button type="button" id="logout-btn" class="hq-logout">
+              Abmelden
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="column">
+      <main>
+        <article class="legal">
+          <p class="eyebrow">Rechtliches</p>
+          <h1>Datenschutzerklärung</h1>
+          <p class="legal-lead">
+            Hier erfährst du, welche Daten beim Besuch dieser Website anfallen
+            und was damit passiert. Kurz gesagt: so wenig wie möglich.
+          </p>
+
+          <section>
+            <h2>1. Verantwortlicher</h2>
+            <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
+            <address>
+              <mark class="placeholder">[Vorname Nachname]</mark><br />
+              Loadout Lab<br />
+              <mark class="placeholder">[Straße Hausnummer]</mark><br />
+              <mark class="placeholder">[PLZ Ort]</mark><br />
+              E-Mail: <mark class="placeholder">[E-Mail-Adresse]</mark>
+            </address>
+            <p>Alle Angaben findest du auch im <a href="impressum.html">Impressum</a>.</p>
+          </section>
+
+          <section>
+            <h2>2. Hosting und Server-Logfiles</h2>
+            <p>
+              Diese Website wird bei
+              <mark class="placeholder">[Hosting-Anbieter, Anschrift]</mark>
+              gehostet. Bei jedem Aufruf speichert der Server automatisch
+              technische Daten in sogenannten Logfiles:
+            </p>
+            <ul>
+              <li>IP-Adresse</li>
+              <li>Datum und Uhrzeit des Aufrufs</li>
+              <li>aufgerufene Seite bzw. Datei</li>
+              <li>Browser und Betriebssystem</li>
+              <li>zuvor besuchte Seite (Referrer)</li>
+            </ul>
+            <p>
+              Diese Daten brauche ich, damit die Website sicher und stabil
+              läuft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
+              Interesse). Die Logfiles werden nach
+              <mark class="placeholder">[X Tagen]</mark> gelöscht.
+            </p>
+          </section>
+
+          <section>
+            <h2>3. Kontakt per E-Mail</h2>
+            <p>
+              Wenn du mir eine E-Mail schreibst, speichere ich deine Adresse und
+              deine Nachricht, um deine Anfrage zu beantworten. Rechtsgrundlage
+              ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Auftrag geht,
+              sonst Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht,
+              sobald sie nicht mehr gebraucht werden und keine gesetzlichen
+              Aufbewahrungspflichten bestehen.
+            </p>
+          </section>
+
+          <section>
+            <h2>4. Keine Cookies, kein Tracking</h2>
+            <p>
+              Diese Website setzt keine Cookies und nutzt keine Analyse- oder
+              Tracking-Tools. Die Schriftarten liegen auf dem eigenen Server,
+              beim Laden werden also keine Daten an Google oder andere Anbieter
+              übertragen.
+            </p>
+          </section>
+
+          <section>
+            <h2>5. HQ-Anmeldung</h2>
+            <p>
+              Das Anmeldefenster im HQ ist derzeit nur eine Vorschau. Was du dort
+              eingibst, wird weder übertragen noch gespeichert.
+            </p>
+          </section>
+
+          <section>
+            <h2>6. Externe Links (Discord)</h2>
+            <p>
+              Diese Website verlinkt auf Discord. Dabei werden keine Inhalte von
+              Discord eingebunden. Erst wenn du auf den Link klickst, gelangst
+              du auf die Seite von Discord. Dort gilt deren Datenschutzerklärung.
+            </p>
+          </section>
+
+          <section>
+            <h2>7. Deine Rechte</h2>
+            <p>Du hast jederzeit das Recht auf:</p>
+            <ul>
+              <li>Auskunft über deine gespeicherten Daten (Art. 15 DSGVO)</li>
+              <li>Berichtigung falscher Daten (Art. 16 DSGVO)</li>
+              <li>Löschung deiner Daten (Art. 17 DSGVO)</li>
+              <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+              <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+              <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+            </ul>
+            <p>
+              Schreib mir dafür einfach eine E-Mail. Außerdem kannst du dich bei
+              einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO),
+              zum Beispiel bei
+              <mark class="placeholder">[zuständige Aufsichtsbehörde]</mark>.
+            </p>
+          </section>
+
+          <p class="legal-date">
+            Stand: <mark class="placeholder">[Datum]</mark>
+          </p>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <p class="footer-brand">Loadout Lab <span>© 2026</span></p>
+          <p class="footer-contact">
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+          <nav class="footer-legal" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+          </nav>
+        </div>
+        <p class="footer-signoff">GG. Bis zum nächsten Match.</p>
+      </footer>
+    </div>
+  </body>
+</html>

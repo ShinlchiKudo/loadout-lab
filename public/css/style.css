@@ -1143,7 +1143,79 @@ main {
 }
 
 /* =========================
-   12. Responsive
+   12. Rechtliches (Impressum & Datenschutz)
+   ========================= */
+
+/* Schmale Textspalte: lange Zeilen sind schwer zu lesen */
+.legal {
+  max-width: 45rem;
+}
+
+.legal h1 {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 2.25rem;
+  text-transform: uppercase;
+}
+
+.legal-lead {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}
+
+.legal section {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(59, 76, 85, 0.6);
+}
+
+.legal h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+  color: var(--color-accent);
+}
+
+.legal p,
+.legal address,
+.legal ul {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+/* <address> ist sonst kursiv */
+.legal address {
+  font-style: normal;
+}
+
+.legal ul {
+  padding-left: 1.25rem;
+}
+
+.legal li::marker {
+  color: var(--color-accent);
+}
+
+.legal-date {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(59, 76, 85, 0.6);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Platzhalter: vor dem Livegang nach class="placeholder" suchen und alle ersetzen */
+mark.placeholder {
+  padding: 0 0.3rem;
+  background: rgba(57, 255, 20, 0.08);
+  color: var(--color-accent);
+  outline: 1px dashed rgba(57, 255, 20, 0.6);
+  outline-offset: -1px;
+}
+
+/* Aktive Seite im Footer markieren */
+.site-footer a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+/* =========================
+   13. Responsive
    ========================= */
 
 /* --- Laptops: gleicher Look, nur enger --- */
