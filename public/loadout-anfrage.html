@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Loadout anfragen: ein paar kurze Fragen zu deinem Wunsch-PC. Keine Bestellung, das Erstgespräch ist kostenlos."
+    />
+    <meta name="theme-color" content="#05080a" />
+    <title>Loadout Lab | Loadout anfragen</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
+    <script src="js/main.js?v=7" defer></script>
+    <script src="js/loadout.js?v=7" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="img/logo.avif" type="image/avif" />
+          <source srcset="img/logo.webp" type="image/webp" />
+          <img
+            src="img/logo.png"
+            alt="Loadout Lab Logo"
+            width="235"
+            height="212"
+          />
+        </picture>
+        <span class="brand-name">Loadout <span class="accent">Lab</span></span>
+      </a>
+
+      <nav aria-label="Hauptmenü">
+        <ul>
+          <li>
+            <a href="index.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span class="nav-main">Spawnpoint</span>
+              <span class="nav-sub">Start</span>
+            </a>
+          </li>
+          <li>
+            <a href="loadout.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="1" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M10 7h4" />
+              </svg>
+              <span class="nav-main">Loadout</span>
+              <span class="nav-sub">PC-Bau</span>
+              <span class="nav-tab">Loadout</span>
+            </a>
+          </li>
+          <li>
+            <a href="missionen.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+              </svg>
+              <span class="nav-main">Missionen</span>
+              <span class="nav-sub">Service</span>
+            </a>
+          </li>
+          <li>
+            <a href="quartiermeister.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              <span class="nav-main">Quartiermeister</span>
+              <span class="nav-sub">Über mich</span>
+            </a>
+          </li>
+          <li>
+            <a href="briefing.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              <span class="nav-main">Briefing</span>
+              <span class="nav-sub">FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hq">
+        <button class="hq-btn" popovertarget="hq-panel">
+          <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="hq-label">
+            <span class="hq-title">HQ</span>
+            <span class="hq-sub only-guest">Anmeldung</span>
+            <span class="hq-sub only-member"
+              >Operator: <span class="operator-name"></span
+            ></span>
+          </span>
+        </button>
+
+        <div id="hq-panel" class="hq-panel" popover>
+          <!--Abgemeldet-->
+          <div class="only-guest">
+            <p class="hq-panel-title">Zugang // HQ</p>
+            <form id="login-form" class="login-form">
+              <div class="field">
+                <label for="login-email">E-Mail</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="login-password">Passwort</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button type="submit">Anmelden</button>
+            </form>
+            <div class="hq-links">
+              <a href="passwort-vergessen.html">Passwort vergessen?</a>
+              <a href="registrieren.html"
+                >Noch kein Konto? <strong>Registrieren</strong></a
+              >
+            </div>
+          </div>
+
+          <!--Angemeldet-->
+          <div class="only-member">
+            <p class="hq-panel-title">
+              HQ // <span class="operator-name"></span>
+            </p>
+            <ul class="hq-menu">
+              <li><a href="hq/index.html">Übersicht</a></li>
+              <li><a href="hq/missionen.html">Missionen</a></li>
+              <li><a href="hq/bestellungen.html">Bestellungen</a></li>
+              <li><a href="hq/sicherheit.html">Sicherheit</a></li>
+              <li><a href="hq/profil.html">Profil</a></li>
+            </ul>
+            <button type="button" id="logout-btn" class="hq-logout">
+              Abmelden
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="column">
+      <main class="loadout-page request-page">
+        <header class="page-intro">
+          <p class="eyebrow">Loadout // Anfrage</p>
+          <h1>Loadout anfragen</h1>
+          <p class="missions-lead">
+            Ein paar kurze Fragen, damit ich weiß, was du dir vorstellst.
+            <strong>Das ist keine Bestellung:</strong> Alles Weitere klären wir
+            im kostenlosen Erstgespräch.
+          </p>
+          <p class="back-link">
+            <a href="loadout.html#klassen">← Zurück zu den Klassen</a>
+          </p>
+        </header>
+
+        <section class="request" aria-label="Anfrage-Formular">
+          <form id="request-form" class="request-form">
+            <!-- Klasse: kommt per Link mit (?klasse=veteran), hier änderbar -->
+            <div class="class-picker">
+              <p class="choice-label" id="class-label">Gewählte Klasse</p>
+              <div class="choices" role="radiogroup" aria-labelledby="class-label">
+                <label><input type="radio" name="klasse" value="rekrut" /> Rekrut</label>
+                <label><input type="radio" name="klasse" value="veteran" /> Veteran</label>
+                <label><input type="radio" name="klasse" value="elite" /> Elite</label>
+                <label><input type="radio" name="klasse" value="offen" checked /> Noch offen</label>
+              </div>
+            </div>
+
+            <div class="request-progress" hidden>
+              <p class="request-step-label" aria-live="polite">Schritt 1/5</p>
+              <div class="request-bar"><span></span></div>
+            </div>
+
+            <!-- Schritt 1: Monitor -->
+            <fieldset class="request-step" data-title="Monitor">
+              <legend>Dein Monitor</legend>
+              <p class="step-hint">Was hast du aktuell auf dem Tisch stehen?</p>
+
+              <p class="choice-label" id="res-label">Auflösung</p>
+              <div class="choices" role="group" aria-labelledby="res-label">
+                <label><input type="radio" name="aufloesung" value="1080p" /> 1080p</label>
+                <label><input type="radio" name="aufloesung" value="1440p" /> 1440p</label>
+                <label><input type="radio" name="aufloesung" value="Ultrawide (3440×1440)" /> Ultrawide (3440×1440)</label>
+                <label><input type="radio" name="aufloesung" value="4K" /> 4K</label>
+                <label><input type="radio" name="aufloesung" value="weiß ich nicht" /> Weiß ich nicht</label>
+              </div>
+
+              <p class="choice-label" id="hz-label">Bildwiederholrate</p>
+              <div class="choices" role="group" aria-labelledby="hz-label">
+                <label><input type="radio" name="hertz" value="60 Hz" /> 60 Hz</label>
+                <label><input type="radio" name="hertz" value="144 Hz" /> 144 Hz</label>
+                <label><input type="radio" name="hertz" value="165 Hz" /> 165 Hz</label>
+                <label><input type="radio" name="hertz" value="240 Hz+" /> 240 Hz+</label>
+                <label><input type="radio" name="hertz" value="weiß ich nicht" /> Weiß ich nicht</label>
+              </div>
+
+              <div class="choices" role="group" aria-label="Neuer Monitor">
+                <label><input type="checkbox" name="neuer-monitor" value="ja" id="new-monitor" /> Ich hole mir einen neuen Monitor</label>
+              </div>
+              <div class="choices sub-choices" role="group" aria-label="Neuer Monitor">
+                <label><input type="radio" name="monitor-kauf" value="mit beraten lassen" /> Mit beraten lassen</label>
+                <label><input type="radio" name="monitor-kauf" value="kaufe ich selbst" /> Kaufe ich selbst</label>
+              </div>
+            </fieldset>
+
+            <!-- Schritt 2: Leistung -->
+            <fieldset class="request-step" data-title="Leistung">
+              <legend>Leistung</legend>
+              <p class="step-hint">Wie viel Power stellst du dir vor?</p>
+              <div class="choices is-stacked">
+                <label><input type="radio" name="leistung" value="solide (~60 FPS)" /> Solide <small>ca. 60 FPS</small></label>
+                <label><input type="radio" name="leistung" value="hohe FPS (~144)" /> Hohe FPS <small>ca. 144 FPS</small></label>
+                <label><input type="radio" name="leistung" value="maximale FPS (240+)" /> Maximale FPS <small>240 FPS und mehr</small></label>
+                <label><input type="radio" name="leistung" value="weiß ich nicht" /> Weiß ich nicht</label>
+              </div>
+            </fieldset>
+
+            <!-- Schritt 3: Budget -->
+            <fieldset class="request-step" data-title="Budget">
+              <legend>Budget</legend>
+              <p class="step-hint">Grob reicht. Gemeint ist das Budget für die Teile.</p>
+              <div class="choices is-stacked">
+                <label><input type="radio" name="budget" value="budget-1" /> bis XXX €</label>
+                <label><input type="radio" name="budget" value="budget-2" /> XXX–XXX €</label>
+                <label><input type="radio" name="budget" value="budget-3" /> XXX–XXX €</label>
+                <label><input type="radio" name="budget" value="budget-4" /> über XXX €</label>
+                <label><input type="radio" name="budget" value="weiß ich nicht" /> Weiß ich nicht</label>
+              </div>
+            </fieldset>
+
+            <!-- Schritt 4: Details -->
+            <fieldset class="request-step" data-title="Details">
+              <legend>Ein paar Details</legend>
+              <p class="step-hint">Alles optional. Was du nicht weißt, klären wir im Gespräch.</p>
+
+              <div class="field">
+                <label for="req-games">Hauptspiele</label>
+                <input type="text" id="req-games" name="spiele" placeholder="z. B. Warzone, …" />
+              </div>
+
+              <p class="choice-label" id="use-label">Außerdem nutze ich den PC für</p>
+              <div class="choices" role="group" aria-labelledby="use-label">
+                <label><input type="checkbox" name="nutzung" value="Streaming" /> Streaming</label>
+                <label><input type="checkbox" name="nutzung" value="Aufnahmen" /> Aufnahmen</label>
+                <label><input type="checkbox" name="nutzung" value="Arbeit / Videoschnitt" /> Arbeit / Videoschnitt</label>
+              </div>
+
+              <p class="choice-label" id="pc-label">Dein aktueller PC</p>
+              <div class="choices" role="group" aria-labelledby="pc-label">
+                <label><input type="radio" name="aktueller-pc" value="noch kein PC" /> Noch kein PC</label>
+                <label><input type="radio" name="aktueller-pc" value="will was Neues" /> Will was Neues</label>
+                <label><input type="radio" name="aktueller-pc" value="unsicher, ob Upgrade reicht" /> Unsicher, ob ein Upgrade reicht</label>
+              </div>
+
+              <p class="choice-label" id="cool-label">Kühlung</p>
+              <div class="choices" role="group" aria-labelledby="cool-label">
+                <label><input type="radio" name="kuehlung" value="Luft" /> Luft</label>
+                <label><input type="radio" name="kuehlung" value="AIO" /> AIO</label>
+                <label><input type="radio" name="kuehlung" value="Custom Loop" /> Custom Loop</label>
+                <label><input type="radio" name="kuehlung" value="egal" /> Egal</label>
+              </div>
+
+              <p class="choice-label" id="oc-label">Overclocking</p>
+              <div class="choices" role="group" aria-labelledby="oc-label">
+                <label><input type="radio" name="overclocking" value="ja" /> Ja</label>
+                <label><input type="radio" name="overclocking" value="nein" /> Nein</label>
+                <label><input type="radio" name="overclocking" value="weiß ich nicht" /> Weiß ich nicht</label>
+              </div>
+
+              <p class="choice-label" id="os-label">Betriebssystem</p>
+              <div class="choices" role="group" aria-labelledby="os-label">
+                <label><input type="radio" name="system" value="Windows" /> Windows</label>
+                <label><input type="radio" name="system" value="Linux" /> Linux</label>
+                <label><input type="radio" name="system" value="Dualboot" /> Dualboot</label>
+              </div>
+            </fieldset>
+
+            <!-- Schritt 5: Kontakt -->
+            <fieldset class="request-step" data-title="Kontakt">
+              <legend>Kontakt &amp; Erstgespräch</legend>
+              <p class="step-hint">
+                Das Erstgespräch ist <strong>kostenlos</strong>. Felder mit * brauche ich, um dich zu erreichen.
+              </p>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="req-name">Name *</label>
+                  <input type="text" id="req-name" name="name" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="req-email">E-Mail *</label>
+                  <input type="email" id="req-email" name="email" autocomplete="email" required />
+                </div>
+              </div>
+
+              <p class="choice-label" id="talk-label">Erstgespräch per *</p>
+              <div class="choices" role="radiogroup" aria-labelledby="talk-label">
+                <label><input type="radio" name="gespraech" value="Discord" required /> Discord</label>
+                <label><input type="radio" name="gespraech" value="Telefon" /> Telefon</label>
+              </div>
+
+              <div class="field-grid">
+                <div class="field contact-field" data-for="Discord">
+                  <label for="req-discord">Discord-Name *</label>
+                  <input type="text" id="req-discord" name="discord" />
+                </div>
+                <div class="field contact-field" data-for="Telefon">
+                  <label for="req-phone">Telefonnummer *</label>
+                  <input type="tel" id="req-phone" name="telefon" autocomplete="tel" />
+                </div>
+                <div class="field">
+                  <label for="req-time">Wann passt es dir?</label>
+                  <input type="text" id="req-time" name="zeit" placeholder="z. B. werktags ab 18 Uhr" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Zusammenfassung (wird per JavaScript gefüllt) -->
+            <div class="request-summary" hidden>
+              <h3>Zusammenfassung</h3>
+              <p class="summary-warning">
+                Das ist keine Bestellung. Du zahlst nichts und gehst keine
+                Verpflichtung ein.
+              </p>
+              <dl class="summary-list"></dl>
+            </div>
+
+            <div class="request-nav">
+              <button type="button" class="btn btn-secondary" data-action="back" hidden>Zurück</button>
+              <button type="button" class="btn" data-action="next" hidden>Weiter</button>
+              <button type="submit" class="btn" data-action="submit">Anfrage absenden</button>
+            </div>
+
+            <p class="request-notice" role="status"></p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <p class="footer-brand">Loadout Lab <span>© 2026</span></p>
+          <p class="footer-contact">
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+          <nav class="footer-legal" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+          </nav>
+        </div>
+        <p class="footer-signoff">GG. Bis zum nächsten Match.</p>
+      </footer>
+    </div>
+  </body>
+</html>

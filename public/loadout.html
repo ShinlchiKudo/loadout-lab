@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Loadout: dein Wunsch-PC, gemeinsam geplant und von mir gebaut. Klassen, Perks, Ablauf und Anfrage ohne Kaufzwang."
+    />
+    <meta name="theme-color" content="#05080a" />
+    <title>Loadout Lab | Loadout</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
+    <script src="js/main.js?v=7" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="img/logo.avif" type="image/avif" />
+          <source srcset="img/logo.webp" type="image/webp" />
+          <img
+            src="img/logo.png"
+            alt="Loadout Lab Logo"
+            width="235"
+            height="212"
+          />
+        </picture>
+        <span class="brand-name">Loadout <span class="accent">Lab</span></span>
+      </a>
+
+      <nav aria-label="Hauptmenü">
+        <ul>
+          <li>
+            <a href="index.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span class="nav-main">Spawnpoint</span>
+              <span class="nav-sub">Start</span>
+            </a>
+          </li>
+          <li>
+            <a href="loadout.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="1" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M10 7h4" />
+              </svg>
+              <span class="nav-main">Loadout</span>
+              <span class="nav-sub">PC-Bau</span>
+              <span class="nav-tab">Loadout</span>
+            </a>
+          </li>
+          <li>
+            <a href="missionen.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+              </svg>
+              <span class="nav-main">Missionen</span>
+              <span class="nav-sub">Service</span>
+            </a>
+          </li>
+          <li>
+            <a href="quartiermeister.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              <span class="nav-main">Quartiermeister</span>
+              <span class="nav-sub">Über mich</span>
+            </a>
+          </li>
+          <li>
+            <a href="briefing.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              <span class="nav-main">Briefing</span>
+              <span class="nav-sub">FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hq">
+        <button class="hq-btn" popovertarget="hq-panel">
+          <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="hq-label">
+            <span class="hq-title">HQ</span>
+            <span class="hq-sub only-guest">Anmeldung</span>
+            <span class="hq-sub only-member"
+              >Operator: <span class="operator-name"></span
+            ></span>
+          </span>
+        </button>
+
+        <div id="hq-panel" class="hq-panel" popover>
+          <!--Abgemeldet-->
+          <div class="only-guest">
+            <p class="hq-panel-title">Zugang // HQ</p>
+            <form id="login-form" class="login-form">
+              <div class="field">
+                <label for="login-email">E-Mail</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="login-password">Passwort</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button type="submit">Anmelden</button>
+            </form>
+            <div class="hq-links">
+              <a href="passwort-vergessen.html">Passwort vergessen?</a>
+              <a href="registrieren.html"
+                >Noch kein Konto? <strong>Registrieren</strong></a
+              >
+            </div>
+          </div>
+
+          <!--Angemeldet-->
+          <div class="only-member">
+            <p class="hq-panel-title">
+              HQ // <span class="operator-name"></span>
+            </p>
+            <ul class="hq-menu">
+              <li><a href="hq/index.html">Übersicht</a></li>
+              <li><a href="hq/missionen.html">Missionen</a></li>
+              <li><a href="hq/bestellungen.html">Bestellungen</a></li>
+              <li><a href="hq/sicherheit.html">Sicherheit</a></li>
+              <li><a href="hq/profil.html">Profil</a></li>
+            </ul>
+            <button type="button" id="logout-btn" class="hq-logout">
+              Abmelden
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="column">
+      <main class="loadout-page">
+        <header class="page-intro">
+          <p class="eyebrow">Loadout // PC-Bau</p>
+          <h1>Dein <span class="nowrap">Wunsch-PC,</span> von mir gebaut.</h1>
+          <p class="missions-lead">
+            Kein Teile-Baukasten, keine Fertig-Liste. Wir stellen dein Loadout
+            gemeinsam zusammen, passend zu deinen Games und deinem Budget. Ich
+            bau es, teste es unter Last und schick es dir fertig zu.
+          </p>
+          <div class="hero-actions">
+            <a href="#klassen" class="btn">Klasse wählen</a>
+          </div>
+          <div class="notice">
+            <p class="notice-title">Du hast schon einen PC?</p>
+            <p>
+              Ehrlich gesagt: Oft reicht ein Upgrade. Schau dir die
+              <a href="missionen.html#aufruestung">Aufrüstung</a> an, bevor du
+              komplett neu kaufst.
+            </p>
+          </div>
+        </header>
+
+        <!-- Klassen: grobe Orientierung, keine Teilelisten -->
+        <section id="klassen" class="loadout-section" aria-labelledby="klassen-title">
+          <h2 id="klassen-title" class="section-title">Klassen</h2>
+          <p class="section-lead">
+            Drei Beispiele zur Orientierung. Die genauen Teile wählen wir
+            gemeinsam im Gespräch, und 1440p heißt nicht automatisch
+            Mittelklasse.
+          </p>
+          <div class="mission-grid is-featured">
+            <article class="mission-card class-card">
+              <span class="class-rank" aria-hidden="true">I</span>
+              <h3><a href="loadout-anfrage.html?klasse=rekrut">Rekrut</a></h3>
+              <p>
+                Solider Einstieg: flüssig spielbar, ohne dass das Budget
+                explodiert.
+              </p>
+              <dl class="slot-list">
+                <div>
+                  <dt>Primärwaffe <span>Grafikkarte</span></dt>
+                  <dd>Einstieg</dd>
+                </div>
+                <div>
+                  <dt>Sekundärwaffe <span>Prozessor</span></dt>
+                  <dd>Einstieg</dd>
+                </div>
+              </dl>
+              <dl class="mission-meta">
+                <div>
+                  <dt>Budget</dt>
+                  <dd>ca. XXX–XXX €</dd>
+                </div>
+              </dl>
+              <p class="class-cta" aria-hidden="true">Klasse wählen →</p>
+            </article>
+
+            <article class="mission-card class-card">
+              <span class="class-rank" aria-hidden="true">II</span>
+              <h3><a href="loadout-anfrage.html?klasse=veteran">Veteran</a></h3>
+              <p>
+                Der Sweet Spot: hohe FPS, stabile Frametimes, Luft nach oben.
+              </p>
+              <dl class="slot-list">
+                <div>
+                  <dt>Primärwaffe <span>Grafikkarte</span></dt>
+                  <dd>Mittelklasse</dd>
+                </div>
+                <div>
+                  <dt>Sekundärwaffe <span>Prozessor</span></dt>
+                  <dd>Mittelklasse</dd>
+                </div>
+              </dl>
+              <dl class="mission-meta">
+                <div>
+                  <dt>Budget</dt>
+                  <dd>ca. XXX–XXX €</dd>
+                </div>
+              </dl>
+              <p class="class-cta" aria-hidden="true">Klasse wählen →</p>
+            </article>
+
+            <article class="mission-card class-card">
+              <span class="class-rank" aria-hidden="true">III</span>
+              <h3><a href="loadout-anfrage.html?klasse=elite">Elite</a></h3>
+              <p>
+                Maximale FPS und Reserven für Streaming, Aufnahmen oder
+                Videoschnitt.
+              </p>
+              <dl class="slot-list">
+                <div>
+                  <dt>Primärwaffe <span>Grafikkarte</span></dt>
+                  <dd>High-End</dd>
+                </div>
+                <div>
+                  <dt>Sekundärwaffe <span>Prozessor</span></dt>
+                  <dd>High-End</dd>
+                </div>
+              </dl>
+              <dl class="mission-meta">
+                <div>
+                  <dt>Budget</dt>
+                  <dd>ca. XXX–XXX €</dd>
+                </div>
+              </dl>
+              <p class="class-cta" aria-hidden="true">Klasse wählen →</p>
+            </article>
+          </div>
+          <p class="class-unsure">
+            Noch unsicher, welche Klasse passt?
+            <a href="loadout-anfrage.html">Ohne Klasse anfragen</a>
+          </p>
+          <p class="slot-note">
+            Weitere Slots: <strong>Perks</strong> (RAM, SSD, Netzteil),
+            <strong>Ausrüstung</strong> (Kühlung) und <strong>Tarnung</strong>
+            (Gehäuse, RGB). Die klären wir im Gespräch.
+          </p>
+        </section>
+
+        <!-- Perks: was drin ist und was dazu kommen kann -->
+        <section class="loadout-section" aria-labelledby="perks-title">
+          <h2 id="perks-title" class="section-title">Perks</h2>
+          <div class="perk-included">
+            <span class="mission-tag">Inklusive</span>
+            <p>
+              <strong>Neuinstallation:</strong> Jeder Build kommt mit frisch
+              installiertem System, aktuellen Treibern und Stresstest.
+            </p>
+          </div>
+          <ul class="perk-list">
+            <li>
+              <strong>Gaming-Optimierung</strong>
+              <span>Zum halben Preis der einzelnen Mission</span>
+              <em>+ XX €</em>
+            </li>
+            <li>
+              <strong>Wasserkühlung</strong>
+              <span>AIO oder Custom Loop</span>
+              <em>+ XX €</em>
+            </li>
+            <li>
+              <strong>Overclocking</strong>
+              <span>Inklusive Stresstest und Temperatur-Check</span>
+              <em>+ XX €</em>
+            </li>
+            <li>
+              <strong>Dualboot</strong>
+              <span>Windows und Linux auf einem Rechner</span>
+              <em>+ XX €</em>
+            </li>
+            <li>
+              <strong>Kabelmanagement</strong>
+              <span>Sauber verlegt für Optik und Airflow</span>
+              <em>+ XX €</em>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Einsatzplan: Ablauf von der Anfrage bis zur Übergabe -->
+        <section class="loadout-section" aria-labelledby="plan-title">
+          <h2 id="plan-title" class="section-title">Einsatzplan</h2>
+          <ol class="process-steps plan-steps">
+            <li>
+              <strong>Anfrage</strong>
+              <span>Du füllst das Formular unten aus, ganz ohne Konto.</span>
+            </li>
+            <li>
+              <strong>Erstgespräch</strong>
+              <span>Kostenlos, per Discord oder Telefon. Wir klären, was du dir vorstellst.</span>
+            </li>
+            <li>
+              <strong>Weitere Beratung</strong>
+              <span>Nur falls nötig. Kostet etwas, wird aber beim Build verrechnet.</span>
+            </li>
+            <li>
+              <strong>Teileliste &amp; Angebot</strong>
+              <span>Du bekommst die Teileliste und einen festen Preis für meine Arbeit.</span>
+            </li>
+            <li>
+              <strong>Teile bestellen</strong>
+              <span>Die Teile laufen auf deinen Namen und deine Rechnung.</span>
+            </li>
+            <li>
+              <strong>Build</strong>
+              <span>Ich bau deinen PC zusammen und richte das System ein.</span>
+            </li>
+            <li>
+              <strong>Stresstest &amp; Doku</strong>
+              <span>Belastungstest, Fotos, Seriennummern. Du siehst, dass alles läuft.</span>
+            </li>
+            <li>
+              <strong>Übergabe</strong>
+              <span>Versand deutschlandweit oder Abholung nach Termin.</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Preise: grobe Orientierung, alles Platzhalter -->
+        <section class="loadout-section" aria-labelledby="preise-title">
+          <h2 id="preise-title" class="section-title">Preise</h2>
+          <div class="price-grid">
+            <div class="price-box">
+              <h3>Build</h3>
+              <p class="price-value">ab XX €</p>
+              <p>
+                Zusammenbau, Neuinstallation und Stresstest. Fester Preis, kein
+                Stundenlohn.
+              </p>
+            </div>
+            <div class="price-box">
+              <h3>Teile</h3>
+              <p class="price-value">nach Teileliste</p>
+              <p>
+                Du kaufst die Teile selbst, auf deinen Namen. So bleibt die
+                Garantie direkt bei dir.
+              </p>
+            </div>
+            <div class="price-box">
+              <h3>Beratung</h3>
+              <p class="price-value">1. Gespräch: 0 €</p>
+              <p>
+                Jedes weitere Gespräch kostet XX € und wird beim Build
+                verrechnet. Kommt nach gemeinsamer Teileauswahl kein Build
+                zustande, wird es berechnet.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Briefing-Teaser -->
+        <aside class="notice briefing-teaser">
+          <p class="notice-title">Noch Fragen zu Versand, Garantie oder Ablauf?</p>
+          <p>
+            Die Antworten findest du im <a href="briefing.html">Briefing</a>.
+          </p>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <p class="footer-brand">Loadout Lab <span>© 2026</span></p>
+          <p class="footer-contact">
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+          <nav class="footer-legal" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+          </nav>
+        </div>
+        <p class="footer-signoff">GG. Bis zum nächsten Match.</p>
+      </footer>
+    </div>
+  </body>
+</html>
