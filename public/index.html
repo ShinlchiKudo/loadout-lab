@@ -2,12 +2,18 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="description"
       content="Loadout Lab: PC-Service, Custom-PC-Bau, Wasserkühlung und Remote-Hilfe für Gamer."
     />
+    <meta name="theme-color" content="#05080a" />
     <title>Loadout Lab | Spawnpoint</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/main.js" defer></script>
   </head>
@@ -26,23 +32,55 @@
       <nav aria-label="Hauptmenü">
         <ul>
           <li>
-            <a href="index.html" aria-current="page"
-              >Spawnpoint <span>Start</span></a
-            >
+            <a href="index.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span class="nav-main">Spawnpoint</span>
+              <span class="nav-sub">Start</span>
+            </a>
           </li>
           <li>
-            <a href="loadout.html">Loadout <span>PC-Bau</span></a>
+            <a href="loadout.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="1" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M10 7h4" />
+              </svg>
+              <span class="nav-main">Loadout</span>
+              <span class="nav-sub">PC-Bau</span>
+            </a>
           </li>
           <li>
-            <a href="missionen.html">Missionen <span>Service</span></a>
+            <a href="missionen.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+              </svg>
+              <span class="nav-main">Missionen</span>
+              <span class="nav-sub">Service</span>
+            </a>
           </li>
           <li>
-            <a href="quartiermeister.html"
-              >Quartiermeister <span>Über mich</span></a
-            >
+            <a href="quartiermeister.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              <span class="nav-main">Quartiermeister</span>
+              <span class="nav-sub">Über mich</span>
+            </a>
           </li>
           <li>
-            <a href="briefing.html">Briefing <span>FAQ</span></a>
+            <a href="briefing.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              <span class="nav-main">Briefing</span>
+              <span class="nav-sub">FAQ</span>
+            </a>
           </li>
         </ul>
       </nav>

@@ -16,6 +16,12 @@ The website text is in German.
 - Login simulation in JavaScript: shows your name after "logging in" (design test only, nothing is checked)
 - Own fonts (Black Ops One, Rajdhani), stored locally, so no Google Fonts
 - Colors in CSS variables
+- Responsive layout: the menu gaps shrink smoothly on laptops, the menu moves to a second row on tablets
+- App feel on phones: slim top bar, bottom tab bar with icons, HQ panel slides up as a bottom sheet
+- Installable on phones ("Add to Home Screen") via `manifest.webmanifest` and app icons in `img/icons/`
+
+Note: when building the other pages, copy the whole `<header>` from `index.html`
+(including the nav icons) and move `aria-current="page"` to the right menu item.
 
 ## Coming soon
 
