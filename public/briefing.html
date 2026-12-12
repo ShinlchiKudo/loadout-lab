@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Briefing: die häufigsten Fragen zu Ablauf, Remote-Hilfe, Preisen, Datenschutz, Custom-PC und Linux bei Loadout Lab."
+    />
+    <meta name="theme-color" content="#05080a" />
+    <title>Loadout Lab | Briefing</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css?v=8" />
+    <script src="js/main.js?v=8" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="img/logo.avif" type="image/avif" />
+          <source srcset="img/logo.webp" type="image/webp" />
+          <img
+            src="img/logo.png"
+            alt="Loadout Lab Logo"
+            width="235"
+            height="212"
+          />
+        </picture>
+        <span class="brand-name">Loadout <span class="accent">Lab</span></span>
+      </a>
+
+      <nav aria-label="Hauptmenü">
+        <ul>
+          <li>
+            <a href="index.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span class="nav-main">Spawnpoint</span>
+              <span class="nav-sub">Start</span>
+            </a>
+          </li>
+          <li>
+            <a href="loadout.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="1" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M10 7h4" />
+              </svg>
+              <span class="nav-main">Loadout</span>
+              <span class="nav-sub">PC-Bau</span>
+              <span class="nav-tab">Loadout</span>
+            </a>
+          </li>
+          <li>
+            <a href="missionen.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+              </svg>
+              <span class="nav-main">Missionen</span>
+              <span class="nav-sub">Service</span>
+            </a>
+          </li>
+          <li>
+            <a href="quartiermeister.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              <span class="nav-main">Quartiermeister</span>
+              <span class="nav-sub">Über mich</span>
+            </a>
+          </li>
+          <li>
+            <a href="briefing.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              <span class="nav-main">Briefing</span>
+              <span class="nav-sub">FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hq">
+        <button class="hq-btn" popovertarget="hq-panel">
+          <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="hq-label">
+            <span class="hq-title">HQ</span>
+            <span class="hq-sub only-guest">Anmeldung</span>
+            <span class="hq-sub only-member"
+              >Operator: <span class="operator-name"></span
+            ></span>
+          </span>
+        </button>
+
+        <div id="hq-panel" class="hq-panel" popover>
+          <!--Abgemeldet-->
+          <div class="only-guest">
+            <p class="hq-panel-title">Zugang // HQ</p>
+            <form id="login-form" class="login-form">
+              <div class="field">
+                <label for="login-email">E-Mail</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="login-password">Passwort</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button type="submit">Anmelden</button>
+            </form>
+            <div class="hq-links">
+              <a href="passwort-vergessen.html">Passwort vergessen?</a>
+              <a href="registrieren.html"
+                >Noch kein Konto? <strong>Registrieren</strong></a
+              >
+            </div>
+          </div>
+
+          <!--Angemeldet-->
+          <div class="only-member">
+            <p class="hq-panel-title">
+              HQ // <span class="operator-name"></span>
+            </p>
+            <ul class="hq-menu">
+              <li><a href="hq/index.html">Übersicht</a></li>
+              <li><a href="hq/missionen.html">Missionen</a></li>
+              <li><a href="hq/bestellungen.html">Bestellungen</a></li>
+              <li><a href="hq/sicherheit.html">Sicherheit</a></li>
+              <li><a href="hq/profil.html">Profil</a></li>
+            </ul>
+            <button type="button" id="logout-btn" class="hq-logout">
+              Abmelden
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="column">
+      <main class="briefing-page">
+        <header class="page-intro">
+          <p class="eyebrow">Briefing // FAQ</p>
+          <h1>Briefing</h1>
+          <p class="missions-lead">
+            Die häufigsten Fragen, ehrlich beantwortet. Klick auf eine Frage,
+            um die Antwort aufzuklappen.
+          </p>
+        </header>
+
+        <!-- Ablauf & Allgemeines -->
+        <section id="ablauf" class="faq-group" aria-labelledby="faq-ablauf">
+          <h2 id="faq-ablauf" class="section-title">Ablauf</h2>
+
+          <details class="faq">
+            <summary>Wie läuft eine Mission ab?</summary>
+            <div class="faq-answer">
+              <p>
+                In drei Schritten: Du wählst eine Mission und schickst die
+                Anfrage ab. Dann stimmen wir gemeinsam einen Termin ab. Danach
+                kümmere ich mich darum, und am Ende läuft dein Rechner wieder
+                oder ist frisch gebaut. GG.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Ist meine Anfrage verbindlich?</summary>
+            <div class="faq-answer">
+              <p>
+                Nein. Eine Anfrage ist keine Bestellung. Du zahlst nichts und
+                gehst keine Verpflichtung ein. Erst wenn wir alles besprochen
+                haben und du zustimmst, wird daraus ein Auftrag.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Brauche ich ein Konto?</summary>
+            <div class="faq-answer">
+              <p>
+                Für eine Anfrage nicht. Ein Konto im HQ bekommst du erst, wenn
+                aus der Anfrage ein echter Auftrag wird. Dort siehst du dann den
+                Stand deiner Mission.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Wann bist du erreichbar?</summary>
+            <div class="faq-answer">
+              <p>
+                Feste Öffnungszeiten gibt es nicht, Loadout Lab läuft nebenbei.
+                Schreib mir einfach, ich melde mich so schnell wie möglich, und
+                wir finden gemeinsam einen Termin, der passt.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Was, wenn danach etwas nicht läuft?</summary>
+            <div class="faq-answer">
+              <p>
+                Melde dich. Liegt das Problem an meiner Arbeit, behebe ich es
+                innerhalb von
+                <mark class="placeholder">[14]</mark> Tagen kostenlos.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Remote-Hilfe -->
+        <section id="remote" class="faq-group" aria-labelledby="faq-remote">
+          <h2 id="faq-remote" class="section-title">Remote-Hilfe</h2>
+
+          <details class="faq">
+            <summary>Wie funktioniert Remote-Hilfe?</summary>
+            <div class="faq-answer">
+              <p>
+                Viele Missionen, zum Beispiel die
+                <a href="missionen.html#optimierung">Optimierung</a>, gehen
+                ganz ohne Treffen. Du startest AnyDesk auf deinem PC und gibst
+                mir deinen Code. Dann arbeite ich direkt an deinem Rechner,
+                während du zuschaust.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Ist der Fernzugriff sicher?</summary>
+            <div class="faq-answer">
+              <ul>
+                <li>Du startest die Sitzung, ich verbinde mich nie von selbst.</li>
+                <li>Du siehst live alles, was ich mache, und kannst jederzeit abbrechen.</li>
+                <li>
+                  Kein Dauerzugriff: Ist die Sitzung vorbei, bin ich raus. Für
+                  das nächste Mal brauchst du einen neuen Code.
+                </li>
+                <li>
+                  Ich fasse nur an, was die Mission braucht, keine privaten
+                  Dateien.
+                </li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- Preise & Zahlung -->
+        <section id="preise" class="faq-group" aria-labelledby="faq-preise">
+          <h2 id="faq-preise" class="section-title">Preise &amp; Zahlung</h2>
+
+          <details class="faq">
+            <summary>Was kostet das?</summary>
+            <div class="faq-answer">
+              <p>
+                Jede Mission hat einen festen Preis, kein Stundenlohn. So weißt
+                du vorher, woran du bist. Die Preise findest du bei den
+                <a href="missionen.html">Missionen</a>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Wie kann ich bezahlen?</summary>
+            <div class="faq-answer">
+              <p>Per PayPal, Klarna oder Kreditkarte.</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Was kostet eine Diagnose?</summary>
+            <div class="faq-answer">
+              <p>
+                Die Diagnose hat einen Pauschalpreis. Lässt du danach
+                reparieren, wird sie voll verrechnet. Mehr dazu bei
+                <a href="missionen.html#reparatur">Reparatur &amp; Diagnose</a>.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Daten & Vertrauen -->
+        <section id="daten" class="faq-group" aria-labelledby="faq-daten">
+          <h2 id="faq-daten" class="section-title">Daten &amp; Vertrauen</h2>
+
+          <details class="faq">
+            <summary>Was passiert mit meinen Daten?</summary>
+            <div class="faq-answer">
+              <p>
+                Bevor ich etwas Größeres mache, etwa eine Neuinstallation,
+                sichern wir deine Daten gemeinsam. Auf deine privaten Dateien
+                schaue ich nicht, ich kümmere mich nur um das, was die Mission
+                braucht.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Brauchst du meine Passwörter?</summary>
+            <div class="faq-answer">
+              <p>
+                Nein, ich frage nie nach Passwörtern. Wird eins gebraucht, zum
+                Beispiel für dein Windows- oder Microsoft-Konto, tippst du es
+                selbst ein.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Loadout (Custom-PC) -->
+        <section id="loadout" class="faq-group" aria-labelledby="faq-loadout">
+          <h2 id="faq-loadout" class="section-title">Loadout</h2>
+
+          <details class="faq">
+            <summary>Lohnt sich ein Upgrade statt eines neuen PCs?</summary>
+            <div class="faq-answer">
+              <p>
+                Oft ja. Wenn dein PC noch eine gute Basis hat, reicht manchmal
+                eine neue Grafikkarte oder mehr RAM. Schau dir die
+                <a href="missionen.html#aufruestung">Aufrüstung</a> an, oder
+                frag einfach. Ehrliche Antwort garantiert.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Warum kaufe ich die Teile selbst?</summary>
+            <div class="faq-answer">
+              <p>
+                Die Teile laufen auf deinen Namen und deine Rechnung. So hast du
+                die Garantie direkt beim Händler. Ich stelle mit dir die
+                Teileliste zusammen und kümmere mich um den Bau.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Kostet die Beratung etwas?</summary>
+            <div class="faq-answer">
+              <p>
+                Das erste Gespräch ist kostenlos, per Discord oder Telefon.
+                Weitere Beratung kostet etwas, wird aber beim Build verrechnet.
+                Details findest du beim <a href="loadout.html#klassen">Loadout</a>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary>Bekomme ich den PC geschickt?</summary>
+            <div class="faq-answer">
+              <p>
+                Ja, deutschlandweit. Oder du holst ihn nach Termin ab. Vor der
+                Übergabe teste ich alles unter Last und dokumentiere es mit
+                Fotos und Testergebnissen.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Linux -->
+        <section id="linux" class="faq-group" aria-labelledby="faq-linux">
+          <h2 id="faq-linux" class="section-title">Linux</h2>
+
+          <details class="faq">
+            <summary>Taugt Linux zum Zocken?</summary>
+            <div class="faq-answer">
+              <p>
+                Für viele Spiele ja, die laufen heute richtig gut. Aber ehrlich:
+                Manche Shooter mit Anti-Cheat starten unter Linux gar nicht.
+                Genau dafür gibt es
+                <a href="missionen.html#installation">Dualboot</a>: Windows
+                zum Zocken, Linux für alles andere.
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <aside class="notice">
+          <p class="notice-title">Deine Frage ist nicht dabei?</p>
+          <p>
+            Kein Ding. Schreib mir auf <a href="#" target="_blank" rel="noopener">Discord</a>
+            <!-- TODO: echten Discord-Link eintragen -->
+            oder per <a href="mailto:kontakt@example.com">E-Mail</a>.
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <p class="footer-brand">Loadout Lab <span>© 2026</span></p>
+          <p class="footer-contact">
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+          <nav class="footer-legal" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+          </nav>
+        </div>
+        <p class="footer-signoff">GG. Bis zum nächsten Match.</p>
+      </footer>
+    </div>
+  </body>
+</html>
