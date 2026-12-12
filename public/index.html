@@ -14,18 +14,22 @@
     <title>Loadout Lab | Spawnpoint</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=2" />
+    <script src="js/main.js?v=2" defer></script>
   </head>
   <body>
     <header class="site-header">
       <a href="index.html" class="brand">
-        <img
-          src="img/logo.png"
-          alt="Loadout Lab Logo"
-          width="1022"
-          height="922"
-        />
+        <picture>
+          <source srcset="img/logo.avif" type="image/avif" />
+          <source srcset="img/logo.webp" type="image/webp" />
+          <img
+            src="img/logo.png"
+            alt="Loadout Lab Logo"
+            width="235"
+            height="212"
+          />
+        </picture>
         <span class="brand-name">Loadout <span class="accent">Lab</span></span>
       </a>
 

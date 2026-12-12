@@ -429,14 +429,30 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
+  background-color: var(--color-bg);
+  background-image:
     linear-gradient(
       to right,
       rgba(5, 8, 10, 0.2) 0%,
       rgba(5, 8, 10, 0.55) 50%,
       rgba(5, 8, 10, 0.2) 100%
     ),
-    url("../img/main-background.png") center / cover no-repeat;
+    url("../img/bg-desktop.webp");
+  /* Moderne Browser nehmen AVIF (kleiner), sonst WebP */
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(5, 8, 10, 0.2) 0%,
+      rgba(5, 8, 10, 0.55) 50%,
+      rgba(5, 8, 10, 0.2) 100%
+    ),
+    image-set(
+      url("../img/bg-desktop.avif") type("image/avif"),
+      url("../img/bg-desktop.webp") type("image/webp")
+    );
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 /* =========================
@@ -1050,6 +1066,17 @@ main {
     font-size: 100%;
   }
 
+  /* Hochkant-Ausschnitt: der Soldat mit der Grafikkarte */
+  body::before {
+    background-image:
+      linear-gradient(rgba(5, 8, 10, 0.35), rgba(5, 8, 10, 0.35)),
+      image-set(
+        url("../img/bg-phone.avif") type("image/avif"),
+        url("../img/bg-phone.webp") type("image/webp")
+      );
+    background-position: center top;
+  }
+
   /* Obere Leiste */
   .site-header {
     grid-template-columns: 1fr auto;
@@ -1226,6 +1253,7 @@ main {
 
   /* Inhalt */
   .column {
+    background: rgba(5, 8, 10, 0.72);
     min-height: calc(100dvh - var(--header-h));
     padding: 1.5rem 1.25rem calc(var(--tabbar-h) + 1.5rem + env(safe-area-inset-bottom));
   }

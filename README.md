@@ -19,6 +19,9 @@ The website text is in German.
 - Responsive layout: the menu gaps shrink smoothly on laptops, the menu moves to a second row on tablets
 - App feel on phones: slim top bar, bottom tab bar with icons, HQ panel slides up as a bottom sheet
 - Installable on phones ("Add to Home Screen") via `manifest.webmanifest` and app icons in `img/icons/`
+- Optimized images: background and logo as AVIF with WebP fallback (16 MB → about 110 KB),
+  phones get their own portrait crop of the background
+- The full-size master images live in `design/` (not part of the website)
 
 Note: when building the other pages, copy the whole `<header>` from `index.html`
 (including the nav icons) and move `aria-current="page"` to the right menu item.
