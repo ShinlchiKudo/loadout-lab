@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Missionen bei Loadout Lab: Neuinstallation, Windows- und Gaming-Optimierung, Custom Software, Beratung, Aufrüstung und Reparatur."
+    />
+    <meta name="theme-color" content="#05080a" />
+    <title>Loadout Lab | Missionen</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css?v=4" />
+    <script src="js/main.js?v=4" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="img/logo.avif" type="image/avif" />
+          <source srcset="img/logo.webp" type="image/webp" />
+          <img
+            src="img/logo.png"
+            alt="Loadout Lab Logo"
+            width="235"
+            height="212"
+          />
+        </picture>
+        <span class="brand-name">Loadout <span class="accent">Lab</span></span>
+      </a>
+
+      <nav aria-label="Hauptmenü">
+        <ul>
+          <li>
+            <a href="index.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span class="nav-main">Spawnpoint</span>
+              <span class="nav-sub">Start</span>
+            </a>
+          </li>
+          <li>
+            <a href="loadout.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="3" width="10" height="18" rx="1" />
+                <circle cx="12" cy="14" r="3" />
+                <path d="M10 7h4" />
+              </svg>
+              <span class="nav-main">Loadout</span>
+              <span class="nav-sub">PC-Bau</span>
+              <span class="nav-tab">Loadout</span>
+            </a>
+          </li>
+          <li>
+            <a href="missionen.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+              </svg>
+              <span class="nav-main">Missionen</span>
+              <span class="nav-sub">Service</span>
+            </a>
+          </li>
+          <li>
+            <a href="quartiermeister.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              <span class="nav-main">Quartiermeister</span>
+              <span class="nav-sub">Über mich</span>
+            </a>
+          </li>
+          <li>
+            <a href="briefing.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" />
+                <path d="M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              <span class="nav-main">Briefing</span>
+              <span class="nav-sub">FAQ</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hq">
+        <button class="hq-btn" popovertarget="hq-panel">
+          <svg class="hq-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 9l8-5 8 5M4 14l8-5 8 5M4 19l8-5 8 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span class="hq-label">
+            <span class="hq-title">HQ</span>
+            <span class="hq-sub only-guest">Anmeldung</span>
+            <span class="hq-sub only-member"
+              >Operator: <span class="operator-name"></span
+            ></span>
+          </span>
+        </button>
+
+        <div id="hq-panel" class="hq-panel" popover>
+          <!--Abgemeldet-->
+          <div class="only-guest">
+            <p class="hq-panel-title">Zugang // HQ</p>
+            <form id="login-form" class="login-form">
+              <div class="field">
+                <label for="login-email">E-Mail</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="login-password">Passwort</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <button type="submit">Anmelden</button>
+            </form>
+            <div class="hq-links">
+              <a href="passwort-vergessen.html">Passwort vergessen?</a>
+              <a href="registrieren.html"
+                >Noch kein Konto? <strong>Registrieren</strong></a
+              >
+            </div>
+          </div>
+
+          <!--Angemeldet-->
+          <div class="only-member">
+            <p class="hq-panel-title">
+              HQ // <span class="operator-name"></span>
+            </p>
+            <ul class="hq-menu">
+              <li><a href="hq/index.html">Übersicht</a></li>
+              <li><a href="hq/missionen.html">Missionen</a></li>
+              <li><a href="hq/bestellungen.html">Bestellungen</a></li>
+              <li><a href="hq/sicherheit.html">Sicherheit</a></li>
+              <li><a href="hq/profil.html">Profil</a></li>
+            </ul>
+            <button type="button" id="logout-btn" class="hq-logout">
+              Abmelden
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="column">
+      <main class="missions-page">
+        <header class="page-intro">
+          <p class="eyebrow">Missionen // Service</p>
+          <h1>Wähl deine Mission</h1>
+          <p class="missions-lead">
+            Frisches System, mehr FPS oder ein Tool, das es so noch nicht gibt.
+            Hier siehst du, was ich für dich erledige, was drin ist und womit du
+            ungefähr rechnen kannst.
+          </p>
+          <div class="notice">
+            <p class="notice-title">Unsicher, welche Mission passt?</p>
+            <p>
+              Starte mit einer <a href="#beratung">Beratung</a>. Gemeinsam
+              finden wir raus, was dein Setup wirklich braucht.
+            </p>
+          </div>
+        </header>
+
+        <!-- Hauptmissionen: groß und zuerst -->
+        <section class="mission-section" aria-labelledby="haupt-title">
+          <h2 id="haupt-title" class="section-title">Hauptmissionen</h2>
+          <div class="mission-grid is-featured">
+            <article id="installation" class="mission-card is-featured">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="1" />
+                    <path d="M8 20h8M12 16v4M12 7v5M9.5 9.5 12 12l2.5-2.5" />
+                  </svg>
+                </div>
+                <span class="mission-tag">Hauptmission</span>
+              </div>
+              <h3>Neuinstallation</h3>
+              <p>
+                Frisch aufgesetzt statt zugemüllt. Windows, Linux oder beides
+                auf einem Rechner.
+              </p>
+              <ul class="mission-list">
+                <li>Windows oder Linux, sauber neu installiert</li>
+                <li>Dualboot: beide Systeme, sauber getrennt</li>
+                <li>Aktuelle Treiber und deine wichtigsten Programme</li>
+                <li>Deine Daten sichern wir vorher gemeinsam</li>
+              </ul>
+              <dl class="mission-meta">
+                <div>
+                  <dt>Preis</dt>
+                  <dd>ab XX €</dd>
+                </div>
+                <div>
+                  <dt>Dauer</dt>
+                  <dd>ca. X Std.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article id="optimierung" class="mission-card is-featured">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3.5 18a9 9 0 1 1 17 0" />
+                    <path d="M12 14l4-4" />
+                  </svg>
+                </div>
+                <span class="mission-tag">Hauptmission</span>
+              </div>
+              <h3>Windows- &amp; Gaming-Optimierung</h3>
+              <p>
+                Mehr FPS, stabile Frametimes, weniger Input-Lag. Ich hol raus,
+                was in deinem System steckt, auch remote.
+              </p>
+              <ul class="mission-list">
+                <li>Autostart und Hintergrunddienste aufräumen</li>
+                <li>Treiber, BIOS und RAM-Profil checken</li>
+                <li>Energie- und Grafikeinstellungen fürs Gaming</li>
+                <li>FPS-Messung vorher und nachher</li>
+              </ul>
+              <dl class="mission-meta">
+                <div>
+                  <dt>Preis</dt>
+                  <dd>ab XX €</dd>
+                </div>
+                <div>
+                  <dt>Dauer</dt>
+                  <dd>ca. X Std.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article id="software" class="mission-card is-featured">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+                  </svg>
+                </div>
+                <span class="mission-tag">Hauptmission</span>
+              </div>
+              <h3>Custom Software</h3>
+              <p>
+                Du brauchst was, das es so nicht gibt? Ich bau es dir, passend
+                zu deinem Setup.
+              </p>
+              <ul class="mission-list">
+                <li>Skripte und Automatisierung, z.&nbsp;B. für Backups</li>
+                <li>Kleine Tools und Apps für deinen Alltag</li>
+                <li>Websites für Clan, Stream oder Business</li>
+                <li>Wir planen vorher gemeinsam, was es können soll</li>
+              </ul>
+              <dl class="mission-meta">
+                <div>
+                  <dt>Preis</dt>
+                  <dd>ab XX €</dd>
+                </div>
+                <div>
+                  <dt>Dauer</dt>
+                  <dd>nach Absprache</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <!-- Nebenmissionen: kleiner und weiter unten -->
+        <section class="mission-section" aria-labelledby="neben-title">
+          <h2 id="neben-title" class="section-title">Nebenmissionen</h2>
+          <div class="mission-grid is-compact">
+            <article id="beratung" class="mission-card is-secondary">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v10H9l-5 4z" />
+                    <path d="M8 9h8M8 12h5" />
+                  </svg>
+                </div>
+                <span class="mission-tag">Nebenmission</span>
+              </div>
+              <h3>Beratung</h3>
+              <p>
+                Lohnt sich das Upgrade? Taugt Linux zum Zocken? Wir klären
+                gemeinsam, was zu dir und deinem Budget passt.
+              </p>
+              <p class="mission-price">ab XX €</p>
+            </article>
+
+            <article id="aufruestung" class="mission-card is-secondary">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" />
+                    <path
+                      d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"
+                    />
+                  </svg>
+                </div>
+                <span class="mission-tag">Nebenmission</span>
+              </div>
+              <h3>Aufrüstung &amp; Umbau</h3>
+              <p>
+                Kein neuer PC nötig: Ich rüste deinen gezielt auf, von der
+                Grafikkarte bis zum Netzteil.
+              </p>
+              <p class="mission-price">ab XX €</p>
+            </article>
+
+            <article id="reparatur" class="mission-card is-secondary">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"
+                    />
+                  </svg>
+                </div>
+                <span class="mission-tag">Nebenmission</span>
+              </div>
+              <h3>Reparatur &amp; Diagnose</h3>
+              <p>
+                PC oder Laptop streikt? Die Diagnose kostet pauschal und wird
+                verrechnet, wenn du reparieren lässt.
+              </p>
+              <p class="mission-price">ab XX €</p>
+            </article>
+
+            <article class="mission-card is-secondary is-link">
+              <div class="mission-head">
+                <div class="mission-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="7" y="3" width="10" height="18" rx="1" />
+                    <circle cx="12" cy="14" r="3" />
+                    <path d="M10 7h4" />
+                  </svg>
+                </div>
+                <span class="mission-tag">Nebenmission</span>
+              </div>
+              <h3><a href="loadout.html">Custom-PC-Bau</a></h3>
+              <p>
+                Dein Wunsch-PC, von mir gebaut. Auf Wunsch mit Wasserkühlung
+                und Overclocking.
+              </p>
+              <p class="mission-price">Mehr im Loadout →</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-bar">
+          <p class="footer-brand">Loadout Lab <span>© 2026</span></p>
+          <p class="footer-contact">
+            <a href="mailto:kontakt@example.com">kontakt@example.com</a>
+            <!-- TODO: echte Business-Mail eintragen -->
+          </p>
+          <nav class="footer-legal" aria-label="Rechtliches">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+          </nav>
+        </div>
+        <p class="footer-signoff">GG. Bis zum nächsten Match.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -79,6 +79,16 @@ a {
 
 html {
   font-size: 110%;
+  /* Sprungziele (#optimierung usw.) nicht unter dem Sticky-Header verstecken.
+     --header-h ändert sich je Breakpoint, darum passt es überall. */
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+}
+
+/* Weiches Scrollen nur, wenn niemand reduzierte Bewegung eingestellt hat */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* =========================
@@ -156,6 +166,11 @@ html {
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--color-accent);
+}
+
+/* Eigener kurzer Name nur für die Handy-Tableiste (z. B. "Loadout" statt "PC-Bau") */
+.site-header nav .nav-tab {
+  display: none;
 }
 
 .site-header nav a:hover,
@@ -974,7 +989,161 @@ main {
 }
 
 /* =========================
-   11. Responsive
+   11. Missionen-Seite
+   ========================= */
+
+/* Intro: Überschrift + Text + Hinweisbox, nicht über die ganze Breite */
+.page-intro {
+  max-width: 42rem;
+}
+
+.page-intro h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: 2.25rem;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.notice a {
+  font-weight: 600;
+}
+
+/* Überschrift einer Gruppe mit Leuchtlinie bis zum Rand */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(57, 255, 20, 0.6), transparent);
+}
+
+/* Raster: Hauptmissionen 3 nebeneinander, Nebenmissionen 4 kleinere */
+.mission-grid.is-featured {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.mission-grid.is-compact {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Hauptmission: größer und mit grüner Kante, damit sie heraussticht */
+.mission-card.is-featured {
+  padding: 1.5rem;
+  border-color: rgba(57, 255, 20, 0.45);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.mission-card.is-featured h3 {
+  font-size: 1.35rem;
+  text-wrap: balance;
+}
+
+/* Diese Karten sind Ziel, kein Link: darum kein Hover-Effekt.
+   Nur die Custom-PC-Karte (.is-link) führt woanders hin. */
+.missions-page .mission-card:not(.is-link):hover,
+.missions-page .mission-card:not(.is-link):focus-within {
+  transform: none;
+  background: rgba(8, 14, 16, 0.7);
+}
+
+.missions-page .mission-card.is-secondary:not(.is-link):hover {
+  border-color: var(--color-steel);
+}
+
+/* Kommt man per Link (z. B. von der Startseite), leuchtet die Zielkarte kurz auf */
+.mission-card:target {
+  border-color: var(--color-accent);
+  animation: target-glow 1.6s ease-out;
+}
+
+@keyframes target-glow {
+  from {
+    box-shadow:
+      inset 3px 0 0 var(--color-accent),
+      0 0 24px rgba(57, 255, 20, 0.5);
+  }
+}
+
+/* "Was ist drin": Liste mit eigenem Häkchen statt Punkt */
+.mission-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.mission-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  line-height: 1.4;
+}
+
+.mission-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0.2rem;
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid var(--color-accent);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+/* Preis + Dauer: Beschreibungsliste (dt = Bezeichnung, dd = Wert) */
+.mission-meta {
+  display: flex;
+  gap: 2rem;
+  /* margin-top: auto schiebt den Block in jeder Karte ganz nach unten */
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+}
+
+.mission-meta div {
+  /* flex: 1 = beide Hälften gleich breit, die Linien oben schließen bündig ab */
+  flex: 1;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-steel);
+}
+
+.mission-meta dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.mission-meta dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  /* "ab XX €" nie mitten im Preis umbrechen */
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+
+/* Preiszeile der kleinen Karten */
+.mission-card p.mission-price {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* =========================
+   12. Responsive
    ========================= */
 
 /* --- Laptops: gleicher Look, nur enger --- */
@@ -1048,6 +1217,15 @@ main {
 @media (max-width: 1024px) {
   .site-header nav ul {
     gap: 1.5rem;
+  }
+
+  /* Missionen-Seite: Hauptmissionen untereinander, Nebenmissionen 2×2 */
+  .mission-grid.is-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-grid.is-compact {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .missions {
@@ -1168,11 +1346,21 @@ main {
     display: none;
   }
 
-  .site-header nav .nav-sub {
+  .site-header nav .nav-sub,
+  .site-header nav .nav-tab {
     font-size: 0.7rem;
     font-weight: 600;
     color: inherit;
     white-space: nowrap;
+  }
+
+  .site-header nav .nav-tab {
+    display: inline;
+  }
+
+  /* Hat ein Link einen eigenen Tab-Namen, wird der Untertitel ausgeblendet */
+  .site-header nav a:has(.nav-tab) .nav-sub {
+    display: none;
   }
 
   .nav-icon {
@@ -1288,8 +1476,17 @@ main {
     transform: scale(0.98);
   }
 
-  .mission-grid {
+  .mission-grid,
+  .mission-grid.is-compact {
     grid-template-columns: 1fr;
+  }
+
+  .page-intro h1 {
+    font-size: 1.9rem;
+  }
+
+  .mission-meta {
+    gap: 1.5rem;
   }
 
   .community {
